@@ -33,12 +33,12 @@ map.on('load',()=>{
     map.addSource('cty',{type:'geojson',data:b});
     map.addLayer({id:'cty',type:'line',source:'cty',paint:{'line-color':'#1a3a5c','line-width':2,'line-dasharray':[4,4]}});
   }).catch(()=>{});
-  fetch('Davidson_AllSF_context.geojson').then(r=>r.json()).then(g=>{
+  fetch('Davidson_AllSF_context.geojson?v=20261219').then(r=>r.json()).then(g=>{
     map.addSource('ctx',{type:'geojson',data:g});
     map.addLayer({id:'ctx',type:'circle',source:'ctx',paint:{'circle-color':'#cccccc','circle-opacity':0.45,
       'circle-radius':['interpolate',['linear'],['zoom'],9,1,13,2.2]}});
   });
-  fetch('Davidson_BigOperators_SF.geojson').then(r=>r.json()).then(g=>{
+  fetch('Davidson_BigOperators_SF.geojson?v=20261219').then(r=>r.json()).then(g=>{
     map.addSource('op',{type:'geojson',data:g});
     map.addLayer({id:'op',type:'circle',source:'op',paint:{'circle-color':ce,'circle-opacity':0.85,
       'circle-stroke-width':0.3,'circle-stroke-color':'#fff',
