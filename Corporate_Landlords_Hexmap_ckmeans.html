@@ -26,12 +26,13 @@
 </div>
 <div id="legend"><b>Corporate-owned homes per hex</b><div id="legrows"></div></div>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="ofm_basemap.js"></script>
 <script>
 // 7-class sequential — Security-for-Sale toolkit palette (warm tan->rose), keyed to ckmeans bin 0..6
 const RAMP=['#f3d9b0','#eecb9b','#e7b48f','#e09c85','#da867b','#cf7574','#c16677'];
 const map=new maplibregl.Map({container:'map',center:[-86.784,36.166],zoom:10,
   style:{version:8,sources:{
-    base:{type:'raster',tileSize:256,attribution:'&copy; OpenStreetMap, &copy; CARTO',
+    base:{type:'raster',tileSize:256,attribution:'&copy; OpenFreeMap, &copy; OpenStreetMap',
       tiles:['https://a.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}.png',
              'https://b.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}.png']},
     labels:{type:'raster',tileSize:256,

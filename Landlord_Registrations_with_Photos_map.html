@@ -6,6 +6,10 @@
 <title>Nashville Landlord Registrations — with property photos</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js"></script>
+<script src="ofm_basemap.js"></script>
 <style>
   html, body { margin: 0; height: 100%; }
   #map { position: absolute; inset: 0; }
@@ -50,8 +54,8 @@
 <script>
   var map = L.map('map', { center: [36.166, -86.784], zoom: 10, preferCanvas: true });
 
-  var positron = L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-    attribution: '© OpenStreetMap, © CARTO', subdomains: 'abcd', maxZoom: 20
+  var positron = OFM.leaflet('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+    attribution: '© OpenFreeMap, © OpenStreetMap', subdomains: 'abcd', maxZoom: 20
   }).addTo(map);
 
   var aerial = L.tileLayer('https://maps.nashville.gov/arcgis/rest/services/Imagery/2023Imagery_WGS84/MapServer/tile/{z}/{y}/{x}', {
@@ -123,7 +127,7 @@
     .catch(function(e){ document.getElementById('status').textContent='Error loading data: '+e; });
 
   L.control.layers(
-    { 'CARTO Positron': positron, 'Aerial 2023': aerial, 'OpenStreetMap': osm },
+    { 'OpenFreeMap Positron': positron, 'Aerial 2023': aerial, 'OpenStreetMap': osm },
     { 'Active registrations': active, 'Lapsed registrations': lapsed, 'County boundary': boundary },
     { collapsed:false, position:'topright' }
   ).addTo(map);

@@ -2,6 +2,10 @@
 <title>Chilton (2018) Updated: Corporate Ownership by Census Tract, Davidson County, 2026</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="stylesheet" href="won-theme.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js"></script>
+<script src="ofm_basemap.js"></script>
 <style>
 :root{--navy:#1c458c;--gold:#f0af1e}
 body{margin:0;font-family:Garamond,'EB Garamond',Georgia,serif;color:#20303f;background:#f7f9fc;line-height:1.5}
@@ -36,7 +40,7 @@ a{color:var(--navy)}
 <h2>Map: entity and named-operator share by tract</h2>
 <div class="toggle"><button id="bE" class="on">Entity-owned share</button><button id="bN">Named-operator share</button><button id="bB">Burdened tracts</button></div>
 <div id="map"></div>
-<p class="note">Basemap CARTO Positron. Hover a tract for its values. Tracts outside the analysis (no framework parcels or no survey values) are hatched grey.</p>
+<p class="note">Basemap OpenFreeMap Positron. Hover a tract for its values. Tracts outside the analysis (no framework parcels or no survey values) are hatched grey.</p>
 
 <h2>Chilton's Table 4, replicated: tract characteristics by entity concentration</h2>
 <p>Welch two-sample t-tests, tracts with entity share at or above ten percent (N = 50) against the remainder (N = 120), ACS 2020 to 2024. Chilton found REIT tracts whiter, richer, and newer. The 2026 run reverses race and income and preserves newness.</p>
@@ -51,7 +55,7 @@ a{color:var(--navy)}
 </div>
 <script>
 const map=L.map('map',{scrollWheelZoom:false}).setView([36.17,-86.78],10);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OpenStreetMap &copy; CARTO',maxZoom:18}).addTo(map);
+OFM.leaflet('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OpenFreeMap &copy; OpenStreetMap',maxZoom:18}).addTo(map);
 const rampE=['#e4ebf5','#b9c9e4','#8aa5d1','#5c80bb','#3561a3','#1c458c'];
 const brE=[0,4,8,12,16,20], brN=[0,1,2,4,6,10];
 function col(v,br,ramp){if(v==null)return '#cccccc';for(let i=br.length-1;i>=0;i--){if(v>=br[i])return ramp[i];}return ramp[0];}

@@ -2,6 +2,10 @@
 <title>Securitized Single-Family Rentals — Davidson County</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js"></script>
+<script src="ofm_basemap.js"></script>
 <style>
  html,body,#map{height:100%;margin:0}
  .titlecard{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:1000;background:rgba(255,255,255,.9);
@@ -19,10 +23,10 @@
 <div id="map"></div>
 <script>
 var map=L.map('map').setView([36.166,-86.784],10);
-var carto=L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'© OpenStreetMap © CARTO',subdomains:'abcd'}).addTo(map);
+var carto=OFM.leaflet('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'© OpenFreeMap © OpenStreetMap',subdomains:'abcd'}).addTo(map);
 var osm=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'});
 var aerial=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{attribution:'Esri'});
-L.control.layers({'CARTO Positron':carto,'OpenStreetMap':osm,'Aerial':aerial},null,{collapsed:false}).addTo(map);
+L.control.layers({'OpenFreeMap Positron':carto,'OpenStreetMap':osm,'Aerial':aerial},null,{collapsed:false}).addTo(map);
 // Davidson boundary (dashed)
 fetch('Davidson_County_Boundary.geojson').then(r=>r.json()).then(b=>{
   L.geoJSON(b,{filter:f=>!f.properties||f.properties.OBJECTID!==3,style:{color:'#1a3a5c',weight:2,fillOpacity:0,dashArray:'4,4'}}).addTo(map);

@@ -33,13 +33,14 @@
   <div id="count"><b id="ctot">0</b> corporate-owned homes acquired through <span id="cyr">2026</span></div>
 </div>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="ofm_basemap.js"></script>
 <script>
 const COLOR=['match',['get','p'],
  'Tricon Residential','#8ce38f','American Homes 4 Rent','#2c719f','Progress Residential','#ffa4b1',
  'FirstKey Homes','#1f8166','Invitation Homes','#cf307a','Amherst Residential','#8dcaf0','#d5cc80'];
 const map=new maplibregl.Map({container:'map',center:[-86.784,36.166],zoom:10,
   style:{version:8,sources:{
-    base:{type:'raster',tileSize:256,attribution:'&copy; OpenStreetMap, &copy; CARTO',
+    base:{type:'raster',tileSize:256,attribution:'&copy; OpenFreeMap, &copy; OpenStreetMap',
       tiles:['https://a.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}.png','https://b.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}.png']},
     labels:{type:'raster',tileSize:256,
       tiles:['https://a.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}.png','https://b.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}.png']}},

@@ -3,6 +3,10 @@
 <title>Out-of-State Buyers of Existing Homes — Davidson County Time-Lapse</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js"></script>
+<script src="ofm_basemap.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Garamond&family=EB+Garamond&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="won-theme.css">
 <style>
@@ -32,9 +36,9 @@
 <script>
 var FRAMES=[2005,2009,2013,2017,2021,2025];
 var map=L.map('map',{center:[36.166,-86.784],zoom:10,preferCanvas:true});
-var carto=L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OpenStreetMap, &copy; CARTO',maxZoom:19}).addTo(map);
+var carto=OFM.leaflet('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OpenFreeMap, &copy; OpenStreetMap',maxZoom:19}).addTo(map);
 var aerial=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{attribution:'Esri',maxZoom:19});
-L.control.layers({"CARTO Positron":carto,"Aerial":aerial},{},{position:'topright'}).addTo(map);
+L.control.layers({"OpenFreeMap Positron":carto,"Aerial":aerial},{},{position:'topright'}).addTo(map);
 fetch('https://nataliebaldacci.github.io/SFR_Nashville/data/Davidson_County_Boundary.geojson').then(function(r){return r.json();}).then(function(b){
   var f=(b.features||[]).filter(function(x){return x.properties&&x.properties.OBJECTID===4;});
   L.geoJSON(f.length?{type:'FeatureCollection',features:f}:b,{style:{color:"#1a3a5c",weight:2,fillOpacity:0,dashArray:"4,4"}}).addTo(map);

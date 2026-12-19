@@ -36,13 +36,14 @@
 </div>
 <div id="cnt">loading…</div>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="ofm_basemap.js"></script>
 <script>
 const COLOR=['match',['get','p'],
  'Progress Residential','#ffa4b1','American Homes 4 Rent','#2c719f','Amherst Residential','#8dcaf0',
  'Invitation Homes','#cf307a','Tricon Residential','#8ce38f','FirstKey Homes','#1f8166','#d5cc80'];
 const map=new maplibregl.Map({container:'map',center:[-86.784,36.166],zoom:10,
   style:{version:8,sources:{
-    base:{type:'raster',tileSize:256,attribution:'&copy; OpenStreetMap, &copy; CARTO',
+    base:{type:'raster',tileSize:256,attribution:'&copy; OpenFreeMap, &copy; OpenStreetMap',
       tiles:['https://a.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}.png','https://b.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}.png']},
     lbl:{type:'raster',tileSize:256,tiles:['https://a.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}.png','https://b.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}.png']}},
     layers:[{id:'base',type:'raster',source:'base'},{id:'lbl',type:'raster',source:'lbl'}]}});

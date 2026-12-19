@@ -1,4 +1,8 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"/><title>Who Owns Nashville - Institutional Parcels</title><meta name="viewport" content="width=device-width,initial-scale=1"/><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><style>:root{--navy:#1c458c;--gold:#f0af1e;--orange:#f0af1e;--bd:#d6ddea}
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"/><title>Who Owns Nashville - Institutional Parcels</title><meta name="viewport" content="width=device-width,initial-scale=1"/><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js"></script>
+<script src="ofm_basemap.js"></script><style>:root{--navy:#1c458c;--gold:#f0af1e;--orange:#f0af1e;--bd:#d6ddea}
  html,body{height:100dvh;width:100vw;margin:0;padding:0;font-family:'Montserrat','Helvetica Neue',Arial,sans-serif;overflow:hidden;color:#20303f}
  #header{height:60px;display:flex;align-items:center;gap:16px;background:var(--navy);color:#fff;padding:0 18px;border-bottom:4px solid var(--gold);box-sizing:border-box}
  #header .brand{font-size:20px;font-weight:800;white-space:nowrap;letter-spacing:-.2px}
@@ -39,7 +43,7 @@ let mode='op',sel=-1,layer=L.layerGroup();
 function A(){return mode==='op'?{BR:BRO,COL:COLO,ix:2}:{BR:BRU,COL:COLU,ix:3};}
 function ecol(i){const a=A();return opColor(a.BR[i],a.COL[i]);}
 const m=L.map('map',{preferCanvas:true}).setView([36.166,-86.784],10);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'© OpenStreetMap, © CARTO',subdomains:'abcd',maxZoom:20}).addTo(m);
+OFM.leaflet('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'© OpenFreeMap, © OpenStreetMap',subdomains:'abcd',maxZoom:20}).addTo(m);
 fetch('https://nataliebaldacci.github.io/SFR_Nashville/data/Davidson_County_Boundary.geojson').then(r=>r.json()).then(gj=>{L.geoJSON(gj,{style:{color:'#1a3a5c',weight:2,fillOpacity:0,dashArray:'4,4'}}).addTo(m);}).catch(()=>{});
 layer.addTo(m);
 function render(){const a=A(),OTHER=a.BR.length-1;layer.clearLayers();

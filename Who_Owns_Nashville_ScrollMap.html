@@ -4,6 +4,7 @@
 <title>Who Owns Nashville — A Decade of Institutional Acquisition</title>
 <link href="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.css" rel="stylesheet"/>
 <script src="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.js"></script>
+<script src="ofm_basemap.js"></script>
 <script src="https://unpkg.com/scrollama@3.2.0/build/scrollama.min.js"></script>
 <style>
 :root{--ink:#1c458c;--accent:#d7263d;--gold:#f0af1e;--panelbg:rgba(255,255,255,.93);}
@@ -49,7 +50,7 @@ const features=RAW.map(p=>({type:"Feature",properties:{y:p[2],t:p[3]},geometry:{
 const FC={type:"FeatureCollection",features};
 const BOUNDARY="https://nataliebaldacci.github.io/SFR_Nashville/data/Davidson_County_Boundary.geojson";
 const map=new maplibregl.Map({container:"map",style:{version:8,glyphs:"https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf",
- sources:{carto:{type:"raster",tiles:["https://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}@2x.png","https://b.basemaps.cartocdn.com/light_all/{z}/{x}/{y}@2x.png","https://c.basemaps.cartocdn.com/light_all/{z}/{x}/{y}@2x.png","https://d.basemaps.cartocdn.com/light_all/{z}/{x}/{y}@2x.png"],tileSize:256,attribution:"© OpenStreetMap, © CARTO"},
+ sources:{carto:{type:"raster",tiles:["https://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}@2x.png","https://b.basemaps.cartocdn.com/light_all/{z}/{x}/{y}@2x.png","https://c.basemaps.cartocdn.com/light_all/{z}/{x}/{y}@2x.png","https://d.basemaps.cartocdn.com/light_all/{z}/{x}/{y}@2x.png"],tileSize:256,attribution:"© OpenFreeMap, © OpenStreetMap"},
    aerial:{type:"raster",tiles:["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],tileSize:256,attribution:"© Esri"},
    osm:{type:"raster",tiles:["https://a.tile.openstreetmap.org/{z}/{x}/{y}.png","https://b.tile.openstreetmap.org/{z}/{x}/{y}.png"],tileSize:256,attribution:"© OpenStreetMap"}},
  layers:[{id:"carto",type:"raster",source:"carto"},

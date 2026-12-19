@@ -4,6 +4,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231c458c'/%3E%3Cpath d='M16 6 L26 14 L23 14 L23 25 L18 25 L18 18 L14 18 L14 25 L9 25 L9 14 L6 14 Z' fill='%23f0af1e'/%3E%3C/svg%3E"/>
 <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet"/>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="ofm_basemap.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{--navy:#1c458c;--navy-dk:#16357a;--gold:#f0af1e;--lightblue:#4fa0bd;--panel:#eef4fb;--bd:#d6ddea;--ink:#20303f}
@@ -60,7 +61,7 @@
 const Y0=2000,Y1=2026,NY=Y1-Y0+1;
 const COLOR=['match',['get','c'],0,'#bdbdbd',1,'#1a9850',2,'#d62728','#bdbdbd'];
 const map=new maplibregl.Map({container:'map',center:[-86.78,36.17],zoom:9.7,
-  style:{version:8,sources:{base:{type:'raster',tileSize:256,attribution:'&copy; OpenStreetMap, &copy; CARTO',
+  style:{version:8,sources:{base:{type:'raster',tileSize:256,attribution:'&copy; OpenFreeMap, &copy; OpenStreetMap',
     tiles:['https://a.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}.png','https://b.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}.png']},
     labels:{type:'raster',tileSize:256,tiles:['https://a.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}.png']}},
     layers:[{id:'base',type:'raster',source:'base'},{id:'labels',type:'raster',source:'labels'}]}});

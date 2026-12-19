@@ -3,6 +3,10 @@
 <title>Who Owns the Vacant Land in Nashville?</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js"></script>
+<script src="ofm_basemap.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="won-theme.css">
 <style>
@@ -94,7 +98,7 @@ function landType(lu){var s=(lu||'').toUpperCase();
   if(/COMMERCIAL|RETAIL|OFFICE|STORE|SHOP|RESTAUR|RESTUR|HOTEL|MOTEL|BANK|FINANC|MARKET|GAS|AUTO|PARKING|NIGHTCLUB|THEATER|CAR WASH|DEALER|BUSINESS|MEDICAL|CLINIC|HOSPITAL|DAY CARE|NURSING|GOLF|FAST FOOD|DEPARTMENT/.test(s)) return 'comm';
   return 'other';}
 var map=L.map('map',{center:[36.166,-86.784],zoom:10,preferCanvas:true});
-var carto=L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OpenStreetMap, &copy; CARTO',maxZoom:19}).addTo(map);
+var carto=OFM.leaflet('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OpenFreeMap, &copy; OpenStreetMap',maxZoom:19}).addTo(map);
 var osm=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap',maxZoom:19});
 var aerial=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{attribution:'Esri, Maxar, Earthstar Geographics',maxZoom:19});
 var BASES={gray:carto,streets:osm,aerial:aerial};

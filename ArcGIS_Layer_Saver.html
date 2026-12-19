@@ -4,6 +4,10 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js"></script>
+<script src="ofm_basemap.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
  html,body{height:100%;margin:0;font-family:'EB Garamond',Garamond,serif}
@@ -41,7 +45,7 @@
 <div id="info">Paste any FeatureServer layer URL (ending in /FeatureServer/0 etc.) and load. The layer draws with its published ArcGIS symbology; the downloads capture the features, the raw drawingInfo, and a ready-to-load Leaflet bundle. Requests run from your browser, so the layer must allow public access.</div>
 <script>
 var map=L.map('map',{center:[36.166,-86.784],zoom:10,preferCanvas:true});
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OpenStreetMap, &copy; CARTO',maxZoom:19}).addTo(map);
+OFM.leaflet('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OpenFreeMap, &copy; OpenStreetMap',maxZoom:19}).addTo(map);
 var layer=null,GJ=null,META=null,NAME='layer';
 function setInfo(h){document.getElementById('info').innerHTML=h;}
 function cssColor(c){return c&&c.length?('rgba('+c[0]+','+c[1]+','+c[2]+','+((c[3]==null?255:c[3])/255).toFixed(2)+')'):'#888';}

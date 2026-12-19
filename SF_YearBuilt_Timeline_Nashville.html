@@ -36,9 +36,10 @@
   <div id="methods"><b>Methodology.</b> Each dot is a residential parcel with 1&ndash;2 dwelling units, placed by its assessor year-built, following the federal <b>single-family home</b> definition (<a href="https://www.govinfo.gov/content/pkg/BILLS-119hres1299ih/html/BILLS-119hres1299ih.htm" target="_blank" rel="noopener">H.&nbsp;Res.&nbsp;1299 &sect;&nbsp;1001(3)</a>): a structure with 2 or fewer dwelling units intended for residential occupancy. We <b>exclude</b>: (1)&nbsp;manufactured/mobile homes (per &sect;1001(3)(B)); (2)&nbsp;<b>multistory condo complexes</b> (18,069 parcels removed &mdash; only the smaller 1&ndash;2 unit homes are shown, not high-rise units); (3)&nbsp;non-residential structures (office, church, retail). <b>Type:</b> Detached = single-family on a lot · Attached = condo / zero-lot-line townhome · Duplex = 2 units. Year built &amp; characteristics from the Davidson cadastral / CAMA building-characteristics layer. Davidson County.</div>
 </div>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="ofm_basemap.js"></script>
 <script>
 const map=new maplibregl.Map({container:'map',center:[-86.784,36.166],zoom:10,
-  style:{version:8,sources:{base:{type:'raster',tileSize:256,attribution:'&copy; OpenStreetMap, &copy; CARTO',
+  style:{version:8,sources:{base:{type:'raster',tileSize:256,attribution:'&copy; OpenFreeMap, &copy; OpenStreetMap',
     tiles:['https://a.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}.png','https://b.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}.png']},
     labels:{type:'raster',tileSize:256,tiles:['https://a.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}.png','https://b.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}.png']}},
     layers:[{id:'base',type:'raster',source:'base'},{id:'labels',type:'raster',source:'labels'}]}});

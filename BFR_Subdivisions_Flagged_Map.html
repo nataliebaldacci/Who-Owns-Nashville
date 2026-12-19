@@ -1,6 +1,10 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nashville Build-to-Rent — Subdivisions & Lots</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js"></script>
+<script src="ofm_basemap.js"></script>
 <style>
  html,body{margin:0;height:100%}#map{position:absolute;inset:0}body{font-family:Garamond,'EB Garamond',Georgia,serif}
  .title{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:1000;background:rgba(255,255,255,.92);border:1px solid #ccd;border-radius:8px;padding:6px 16px;font-weight:700;color:#1c458c;box-shadow:0 1px 6px rgba(0,0,0,.15);text-align:center}
@@ -30,7 +34,7 @@ const pinU=p=>p?`https://maps.nashville.gov/ParcelViewer/?pin=${p}`:'';
 const comperU=a=>a?`https://davidson-tn-citizen.comper.info/#/property/${a}`:'';
 const map=L.map('map').setView([36.16,-86.78],10);
 map.createPane('maskpane');map.getPane('maskpane').style.zIndex=250;map.getPane('maskpane').style.pointerEvents='none';map.createPane('dotpane');map.getPane('dotpane').style.zIndex=460;
-const baseCarto=L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{maxZoom:20}).addTo(map);
+const baseCarto=OFM.leaflet('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{maxZoom:20}).addTo(map);
 const baseOSM=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'});
 const baseAerial=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Esri'});
 let boundaryLyr=L.layerGroup(),maskLyr=L.layerGroup();
@@ -101,7 +105,7 @@ function dotPopup(p){
 const dotLyr=L.geoJSON(DOTS,{pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:4,fillColor:f.properties.c,color:'#222',weight:1,fillOpacity:.95,pane:'dotpane'}),
  onEachFeature:(f,l)=>{l.bindPopup(dotPopup(f.properties),{maxWidth:300});l.bindTooltip('◦ '+esc(f.properties.addr||f.properties.apn)+' — BTR parcel',{sticky:true});}});
 try{map.fitBounds(subLyr.getBounds(),{padding:[40,40]});}catch(e){}
-L.control.layers({'CARTO Positron':baseCarto,'OpenStreetMap':baseOSM,'Aerial':baseAerial},
+L.control.layers({'OpenFreeMap Positron':baseCarto,'OpenStreetMap':baseOSM,'Aerial':baseAerial},
  {'County mask':maskLyr,'County boundary':boundaryLyr,'Subdivision boundaries':subLyr,'Lots (parcels)':lotLyr,'BTR parcel dots (BuildToRent)':dotLyr},{collapsed:false,position:'topright'}).addTo(map);
 
 const YEARS=[1996,2000,2003,2004,2005,2006,2008,2009,2010,2013,2014,2016,2017,2018,2020,2022,2023];

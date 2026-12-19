@@ -3,6 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet"/>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="ofm_basemap.js"></script>
 <style>
   html,body,#map{height:100%;margin:0;font-family:Garamond,'EB Garamond',Georgia,serif}
   #title{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:5;background:rgba(255,255,255,.95);
@@ -29,7 +30,7 @@
 <script>
 const COL={"Pipeline (being built now)":"#2c6b3f","Held (built, still operator-owned)":"#1f5fae","Exit (built, sold to market)":"#d62728"};
 const map=new maplibregl.Map({container:'map',center:[-86.74,36.05],zoom:9.6,
-  style:{version:8,sources:{base:{type:'raster',tileSize:256,attribution:'&copy; OpenStreetMap, &copy; CARTO',
+  style:{version:8,sources:{base:{type:'raster',tileSize:256,attribution:'&copy; OpenFreeMap, &copy; OpenStreetMap',
     tiles:['https://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png','https://b.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png']}},
     layers:[{id:'base',type:'raster',source:'base'}]}});
 map.addControl(new maplibregl.NavigationControl(),'top-right');

@@ -6,6 +6,10 @@
 <title>Build-to-Rent Communities Map — Davidson County</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js"></script>
+<script src="ofm_basemap.js"></script>
 <style>
   html,body{margin:0;height:100%}
   #map{position:absolute;top:0;bottom:0;left:0;right:0}
@@ -45,8 +49,8 @@
 <div class="home"><a href="BTR_Community_Crosswalk.html">&larr; back to crosswalk</a></div>
 <script>
 var map=L.map('map',{preferCanvas:true}).setView([36.166,-86.784],10);
-var carto=L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
-  {attribution:'&copy; OpenStreetMap &copy; CARTO',subdomains:'abcd',maxZoom:20});
+var carto=OFM.leaflet('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
+  {attribution:'&copy; OpenFreeMap &copy; OpenStreetMap',subdomains:'abcd',maxZoom:20});
 var osm=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'});
 var aerial=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
   {maxZoom:20,attribution:'Esri World Imagery (latest)'});
@@ -60,7 +64,7 @@ var base=focusApn?aerial:carto; base.addTo(map);
 L.control.layers({
   'Aerial (latest)':aerial,'Aerial 2026':wb2026,'Aerial 2024':wb2024,'Aerial 2022':wb2022,
   'Aerial 2020':wb2020,'Aerial 2018':wb2018,'Aerial 2016':wb2016,'Aerial 2014':wb2014,
-  'CARTO Positron':carto,'OpenStreetMap':osm
+  'OpenFreeMap Positron':carto,'OpenStreetMap':osm
 },null,{position:'topright',collapsed:false}).addTo(map);
 
 // Davidson County boundary (dashed, OBJECTID=4)

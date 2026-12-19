@@ -3,6 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet"/>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="ofm_basemap.js"></script>
 <style>
   html,body,#map{height:100%;margin:0;font-family:Garamond,'EB Garamond',Georgia,serif}
   #title{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:5;background:rgba(255,255,255,.95);
@@ -23,7 +24,7 @@
 const PAL=['#e6194b','#3cb44b','#4363d8','#f58231','#911eb4','#008080','#bfa100','#e377c2','#1a3a5c','#9a6324','#46c6c6','#808000','#d62728'];
 let CMAP={};
 const map=new maplibregl.Map({container:'map',center:[-86.75,36.07],zoom:9.8,
-  style:{version:8,sources:{base:{type:'raster',tileSize:256,attribution:'&copy; OpenStreetMap, &copy; CARTO',
+  style:{version:8,sources:{base:{type:'raster',tileSize:256,attribution:'&copy; OpenFreeMap, &copy; OpenStreetMap',
     tiles:['https://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png','https://b.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png']}},
     layers:[{id:'base',type:'raster',source:'base'}]}});
 map.addControl(new maplibregl.NavigationControl(),'top-right');

@@ -57,14 +57,18 @@
 <div id="status" class="status">Loading…</div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js"></script>
+<script src="ofm_basemap.js"></script>
 <script>
 const map = L.map('map', {
   center: [34.5, -90.0], zoom: 5, preferCanvas: true
 });
 
 // Base layers
-const positron = L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-  attribution: '© OpenStreetMap © CARTO', maxZoom: 19
+const positron = OFM.leaflet('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+  attribution: '© OpenFreeMap © OpenStreetMap', maxZoom: 19
 }).addTo(map);
 const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
   attribution: '© OpenStreetMap', maxZoom: 19
@@ -73,7 +77,7 @@ const aerial = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services
   attribution: '© Esri World Imagery', maxZoom: 19
 });
 
-L.control.layers({"CARTO Positron": positron, "OpenStreetMap": osm, "Aerial (Esri)": aerial}, null, {position:'topright', collapsed:false}).addTo(map);
+L.control.layers({"OpenFreeMap Positron": positron, "OpenStreetMap": osm, "Aerial (Esri)": aerial}, null, {position:'topright', collapsed:false}).addTo(map);
 
 // Brand color map
 const colors = {

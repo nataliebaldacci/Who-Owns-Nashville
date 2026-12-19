@@ -36,9 +36,10 @@
   <div id="methods"><b>Methodology.</b> Each dot is a single-family home (federal def, <a href="https://www.govinfo.gov/content/pkg/BILLS-119hres1299ih/html/BILLS-119hres1299ih.htm" target="_blank" rel="noopener">H.&nbsp;Res.&nbsp;1299 &sect;&nbsp;1001(3)</a>: DUCount&nbsp;1&ndash;2, no mobile/multistory/non-residential) that is <b>non-owner-occupied in the current cadastral</b> (owner mailing zip &ne; property zip), placed in the year its current owner acquired it via an <b>arm's-length deed</b> (sale price &gt; $1,000, bulk deeds price-allocated). 22,627 of 42,446 current non-owner-occupied homes have such a deed (53%); the rest were acquired by quitclaim, inheritance, or foreclosure, or lack a recorded price. Sources: ParcelHistory ownership (Layer&nbsp;2) + Cadastral (Layer&nbsp;4). Davidson County.</div>
 </div>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="ofm_basemap.js"></script>
 <script>
 const map=new maplibregl.Map({container:'map',center:[-86.784,36.166],zoom:10,
-  style:{version:8,sources:{base:{type:'raster',tileSize:256,attribution:'&copy; OpenStreetMap, &copy; CARTO',
+  style:{version:8,sources:{base:{type:'raster',tileSize:256,attribution:'&copy; OpenFreeMap, &copy; OpenStreetMap',
     tiles:['https://a.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}.png','https://b.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}.png']},
     labels:{type:'raster',tileSize:256,tiles:['https://a.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}.png','https://b.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}.png']}},
     layers:[{id:'base',type:'raster',source:'base'},{id:'labels',type:'raster',source:'labels'}]}});

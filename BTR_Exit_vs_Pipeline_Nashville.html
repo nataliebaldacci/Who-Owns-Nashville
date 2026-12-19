@@ -3,6 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet"/>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="ofm_basemap.js"></script>
 <style>
   html,body,#map{height:100%;margin:0;font-family:Garamond,'EB Garamond',Georgia,serif}
   #title{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:5;background:rgba(255,255,255,.95);
@@ -25,7 +26,7 @@
 <div id="methods"><b>Method.</b> <b>Pipeline</b> = a parcel an institutional operator owns or owned that is currently vacant (assessor improvement value $0), has no land-use yet (NULL land-use = under development), or carries a new-construction permit issued 2023 or later. <b>Exit</b> = a home built while the operator held the land (improvement value rose from $0 at or after acquisition) that is <b>now owned by a non-institutional buyer</b> &mdash; the build-to-rent home sold back to the market. Source: Assessment History (improvement value), ParcelHistory ownership chain of title, Single-Family new-construction permits, Cadastral. Davidson County.</div>
 <script>
 const map=new maplibregl.Map({container:'map',center:[-86.75,36.1],zoom:9.6,
-  style:{version:8,sources:{base:{type:'raster',tileSize:256,attribution:'&copy; OpenStreetMap, &copy; CARTO',
+  style:{version:8,sources:{base:{type:'raster',tileSize:256,attribution:'&copy; OpenFreeMap, &copy; OpenStreetMap',
     tiles:['https://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png','https://b.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png']}},
     layers:[{id:'base',type:'raster',source:'base'}]}});
 map.addControl(new maplibregl.NavigationControl(),'top-right');

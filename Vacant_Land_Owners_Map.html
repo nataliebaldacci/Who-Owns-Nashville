@@ -4,6 +4,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet"/>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js"></script>
+<script src="ofm_basemap.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
   html,body{margin:0;height:100%;font-family:'EB Garamond',Garamond,Georgia,serif}
@@ -88,7 +92,7 @@ const dollars=n=>n>=1e9?'$'+(n/1e9).toFixed(2)+'B':n>=1e6?'$'+(n/1e6).toFixed(1)
 const esc=s=>String(s==null?'':s).replace(/</g,'&lt;');
 const off={},map=L.map('map',{preferCanvas:true,center:[36.166,-86.784],zoom:10});
 let ltF='all',locF='all',isolate=null,osort='ac',feats=[],layer,curLB=[];
-const carto=L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OpenStreetMap, &copy; CARTO',maxZoom:20}).addTo(map);
+const carto=OFM.leaflet('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OpenFreeMap, &copy; OpenStreetMap',maxZoom:20}).addTo(map);
 const osm=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap',maxZoom:19});
 // Historical aerial imagery (Metro Nashville Imagery MapServer) + current (Esri)
 const AER='https://maps.nashville.gov/arcgis/rest/services/Imagery/';

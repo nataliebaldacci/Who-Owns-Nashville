@@ -5,6 +5,10 @@
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js"></script>
+<script src="ofm_basemap.js"></script>
 <style>
  html,body{margin:0;height:100%;font-family:'EB Garamond',Garamond,serif;background:#f4f6f9;color:#20303f}
  #won-header{height:56px;display:flex;align-items:center;gap:14px;background:#1c458c;color:#fff;padding:0 18px;border-bottom:4px solid #f0af1e;box-sizing:border-box}
@@ -193,7 +197,7 @@ function drawOwnerMap(gid){
   document.getElementById('omapNote').textContent=' — '+pts.length.toLocaleString()+' parcel'+(pts.length===1?'':'s')+' geolocated';
   if(omap){omap.remove();omap=null;}
   omap=L.map('ownerMap',{preferCanvas:true,zoomControl:true});
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'© CARTO',maxZoom:19}).addTo(omap);
+  OFM.leaflet('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'© OpenFreeMap',maxZoom:19}).addTo(omap);
   const grp=L.featureGroup(pts.slice(0,4000).map(p=>L.circleMarker(p,{radius:4,color:'#7a0010',weight:1,fillColor:'#d7263d',fillOpacity:.8})));
   grp.addTo(omap);
   omap.fitBounds(grp.getBounds().pad(0.2),{maxZoom:15});

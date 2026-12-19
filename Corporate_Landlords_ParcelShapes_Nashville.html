@@ -3,6 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet"/>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="ofm_basemap.js"></script>
 <style>
   html,body{margin:0;height:100%;font-family:Garamond,'EB Garamond',Georgia,serif}
   #map{position:absolute;inset:0}
@@ -32,7 +33,7 @@ COLORS.forEach(([k,c])=>{ if(k!=='Other') matchExpr.push(k,c); });
 matchExpr.push('#c7b8aa'); // Other / default
 const map=new maplibregl.Map({container:'map',center:[-86.784,36.166],zoom:10,
   style:{version:8,sources:{
-    base:{type:'raster',tileSize:256,attribution:'&copy; OpenStreetMap, &copy; CARTO',
+    base:{type:'raster',tileSize:256,attribution:'&copy; OpenFreeMap, &copy; OpenStreetMap',
       tiles:['https://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png','https://b.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png']}},
     layers:[{id:'base',type:'raster',source:'base'}]}});
 map.addControl(new maplibregl.NavigationControl(),'top-right');
