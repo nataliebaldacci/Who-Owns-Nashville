@@ -15,13 +15,13 @@
 </style></head><body>
 <div id="map"></div>
 <div id="title"><h2>The Big Institutional Operators Against All Single-Family Homes</h2>
-  <p>Grey = every single-family home in Davidson County. Colored = homes owned by the major institutional operators.</p></div>
+  <p>Grey = a 60,000-home sample of all single-family homes. Colored = every home of the national rental operators (December 19, 2026 rollup).</p></div>
 <div id="legend"><b>Operator</b><br><div><i style="background:#c8c8c8"></i>All single-family homes</div><div id="ops"></div></div>
 <div id="status">loading…</div>
 <script>
 const PAL={"Progress Residential":"#e6194b","American Homes 4 Rent":"#1f3a8a","Amherst":"#3cb44b","Tricon":"#f58231",
   "Invitation Homes":"#911eb4","KKR / My Community":"#008080","FirstKey":"#9a6324","Starwood":"#1a3a5c",
-  "VineBrook":"#808000","Maymont/Brookfield":"#e377c2","Rithm":"#46c6c6","Home Partners":"#bcbd22"};
+  "VineBrook":"#808000","Maymont/Brookfield":"#e377c2","Rithm":"#46c6c6","Sparrow / Nuveen":"#c9a0dc","Home Partners":"#bcbd22"};
 const map=new maplibregl.Map({container:'map',center:[-86.74,36.13],zoom:9.9,
   style:{version:8,sources:{base:{type:'raster',tileSize:256,attribution:'&copy; OpenFreeMap, &copy; OpenStreetMap',
     tiles:['https://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png','https://b.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png']}},
@@ -47,7 +47,7 @@ map.on('load',()=>{
       new maplibregl.Popup().setLngLat(e.lngLat).setHTML(`<b style="color:${PAL[p.op]||'#333'}">${p.op}</b>`).addTo(map);});
     const c={}; g.features.forEach(x=>{c[x.properties.op]=(c[x.properties.op]||0)+1;});
     document.getElementById('ops').innerHTML=Object.keys(PAL).filter(k=>c[k]).map(k=>`<div><i style="background:${PAL[k]}"></i>${k} (${c[k]})</div>`).join('');
-    document.getElementById('status').textContent=`${g.features.length.toLocaleString()} homes held by big operators`;
+    document.getElementById('status').textContent=`${g.features.length.toLocaleString()} homes held by the national operators`;
   });
 });
 </script></body></html>
