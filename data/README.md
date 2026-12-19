@@ -4,6 +4,9 @@ Every file below is cited from one of the seven papers. All derive from public D
 
 | File | What it is |
 |---|---|
+| `OPERATOR_ROLLUP_CANONICAL_2026-12-19.csv` | Operator holdings of framework parcels, December 19, 2026 issue: the July 22 rollup with five misspelled SN TENNESSEE owner names moved from Invitation Homes to Sparrow / Nuveen (Sparrow 40, Invitation Homes 7; total unchanged at 4,987). Current source for site counts. |
+| `Operator_Name_Crosswalk_MASTER_2026-12-19.csv` | The July 22 crosswalk plus the five SN TENNESSEE spelling variants. |
+| `Operator_Name_Crosswalk_ADDITIONS_2026-12-19.csv` | July 22 and December 19 adjudications. |
 | `OPERATOR_ROLLUP_CANONICAL_2026-07-22.csv` | Operator holdings of framework parcels, July 22, 2026 (Part I Table A1; cited by the Introduction and Part II). |
 | `Operator_Name_Crosswalk_MASTER_2026-07-22.csv` | Recorded owner name to parent operator, with the evidence class for each attribution. |
 | `Operator_Name_Crosswalk_ADDITIONS_2026-07-22.csv` | July 22 adjudications added to the crosswalk (Yamasa, FREO, Mile High to Progress; Sparrow / Nuveen; Invesco). |

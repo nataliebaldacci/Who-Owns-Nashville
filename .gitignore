@@ -2,3 +2,9 @@
 *.bak
 *.bak_*
 *.chartjs_bak
+
+# Browser profiles (cookies, history): never commit. Added 2026-12-19.
+*chrome_profile*/
+**/Default/Cookies
+**/Default/History
+**/Default/Login Data
