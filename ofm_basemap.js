@@ -11,7 +11,12 @@
     styles: STYLES,
     leaflet: function (url) {
       if (labelsOnly(url)) return L.layerGroup();
-      return L.maplibreGL({ style: clone(STYLES[kind(url)]), attribution: ATTR, interactive: false });
+      var lyr = L.maplibreGL({ style: clone(STYLES[kind(url)]), attribution: ATTR, interactive: false });
+      lyr.on('add', function (e) {
+        var lm = e.target._map, f = function () { if (lm) lm.invalidateSize(); };
+        window.addEventListener('resize', f); document.addEventListener('visibilitychange', f);
+      });
+      return lyr;
     },
     merge: function (style) {
       var cartoSrc = {}, groups = {};
@@ -57,6 +62,14 @@
       var groups = {};
       if (opts && opts.style && typeof opts.style === 'object') { var r = OFM.merge(opts.style); opts.style = r.style; groups = r.groups; }
       var m = new Orig(opts);
+      // Refit the canvas when the container size changes and the built-in observer misses it
+      // (tab opened in the background, browser zoom change).
+      var fit = function () {
+        var k = m.getContainer(), c = m.getCanvas();
+        if (k && c && (Math.abs(k.clientWidth - c.clientWidth) > 1 || Math.abs(k.clientHeight - c.clientHeight) > 1)) m.resize();
+      };
+      window.addEventListener('resize', fit); document.addEventListener('visibilitychange', fit);
+      setInterval(fit, 1000);
       var setLP = m.setLayoutProperty.bind(m);
       m.setLayoutProperty = function (id, name, val, o) {
         var res = setLP(id, name, val, o);
