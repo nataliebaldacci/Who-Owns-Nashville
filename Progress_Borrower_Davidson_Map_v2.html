@@ -136,7 +136,7 @@ function buildPopup(p) {
     const id = instrument.replace(/[^\d]/g, '').slice(0, 15);
     deedUrl = `https://www.davidsonportal.com/gis/file.php?file=${id}`;
   }
-  const acq = (p.OwnDate || "").substring(0, 10);
+  const acq = (typeof p.OwnDate==='number'?new Date(p.OwnDate).toISOString().slice(0,10):String(p.OwnDate||'')).substring(0, 10);
   const links = urlToolkit(p)
     .map(([k, u]) => `<a class="popup-link" href="${u}" target="_blank">${k}</a>`).join(" · ");
   const deedLine = deedUrl
@@ -205,10 +205,9 @@ document.getElementById("status").textContent = "Fetching parcel points...";
     lg.appendChild(totalRow);
 
     document.getElementById("status").textContent = `${total} parcels rendered`;
-  })
-  .catch(e => {
+  })().catch(e => {
     document.getElementById("status").textContent = "Error loading parcels: " + e.message;
-  })();
+  });
 </script>
 </body>
 </html>

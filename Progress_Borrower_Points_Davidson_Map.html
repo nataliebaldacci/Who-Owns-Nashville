@@ -127,7 +127,7 @@ function deedUrl(instr) {
       onEachFeature: (feat, lyr) => {
         const p = feat.properties;
         const appr = p.TotlAppr ? '$' + Number(p.TotlAppr).toLocaleString() : '';
-        const acq = p.AcquisitionDate ? String(p.AcquisitionDate).substr(0,10) : (p.OwnDate||'');
+        const acq = p.AcquisitionDate ? String(p.AcquisitionDate).substr(0,10) : (typeof p.OwnDate==='number'?new Date(p.OwnDate).toISOString().slice(0,10):String(p.OwnDate||''));
         const durl = deedUrl(p.OwnInstr);
         const deedLink = durl
           ? `<a href="${durl}" target="_blank" rel="noopener">${p.OwnInstr} &rarr;</a>`

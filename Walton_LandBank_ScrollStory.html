@@ -73,7 +73,7 @@ function carto(){return OFM.leaflet('https://{s}.basemaps.cartocdn.com/light_all
 function wbL(y){return L.tileLayer('https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/'+WB[y]+'/{z}/{y}/{x}',{maxZoom:20});}
 const bases={carto:carto(),a2016:wbL('2016'),a2018:wbL('2018'),a2020:wbL('2020'),a2022:wbL('2022'),a2024:wbL('2024')};
 let curBase=null;
-function setBase(k){if(curBase===k)return;Object.values(bases).forEach(b=>{if(map.hasLayer(b))map.removeLayer(b)});bases[k].addTo(map);bases[k].bringToBack();curBase=k;}
+function setBase(k){if(curBase===k)return;Object.values(bases).forEach(b=>{if(map.hasLayer(b))map.removeLayer(b)});bases[k].addTo(map);if(bases[k].bringToBack)bases[k].bringToBack();curBase=k;}
 setBase('carto');
 const PAID={};PU.features.forEach(f=>PAID[f.properties.seq]=f.properties);
 const REAL=new Set([1,2,3,6,8,9,10,11,12]);
