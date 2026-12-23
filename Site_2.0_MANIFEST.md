@@ -68,7 +68,7 @@ Option B: a new repository and URL root, which would require re-citing nine URLs
 - data: 00_ORGANIZED/01_Who_Owns/Findings_Tables_Graphics/OO_NOO_Conversion_Shares_2015-2025_2026-07-16.csv -> data/PartI_Appendix_A10_occupancy_conversion_2015-2025.csv
 - data: Who_Owns_2.0/02_Who_Rents/Appendix_A_registration_by_operator_2026-10-19.csv -> data/PartII_Appendix_A_registration_by_operator_2026-10-19.csv
 - data: Who_Owns_2.0/02_Who_Rents/Appendix_A_registration_by_operator_REGISTRANT_2026-10-19.csv -> data/PartII_Appendix_A_registration_by_operator_REGISTRANT_2026-10-19.csv
-- data: Who_Owns_2.0/02_Who_Rents/evictions_operator_plaintiff_detainers_2026-10-19.csv -> data/PartII_evictions_operator_plaintiff_detainers_2026-10-19.csv
+- data: Who_Owns_2.0/02_Who_Rents/evictions_operator_plaintiff_detainers_2026-10-19.csv -> data/PartII_evictions_operator_plaintiff_detainers_2026-10-19.csv (removed from the public site 12/23/2026)
 - data: Who_Owns_2.0/02_Who_Rents/Registration_delta_new_2026_cases_2026-10-19.csv -> data/PartII_Registration_delta_new_2026_cases_2026-10-19.csv
 - data: 00_ORGANIZED/03_Who_Builds/BTR_Share_RECONCILED_2026-07-15.csv -> data/PartIII_BTR_Share_RECONCILED_2026-07-15.csv
 - data: Who_Owns_2.0/03_Who_Builds/BTR_parcels_by_tract_2026-10-19.csv -> data/PartIII_BTR_parcels_by_tract_2026-10-19.csv

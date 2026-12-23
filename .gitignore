@@ -8,3 +8,8 @@
 **/Default/Cookies
 **/Default/History
 **/Default/Login Data
+
+# Kept local, never published. Added 2026-12-23.
+data/rollup_inputs/
+data/PartII_evictions_operator_plaintiff_detainers_2026-10-19.csv
+*.pretheme_bak

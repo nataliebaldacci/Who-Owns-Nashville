@@ -23,7 +23,6 @@ Every file below is cited from one of the seven papers. All derive from public D
 | `PartI_Appendix_A10_occupancy_conversion_2015-2025.csv` | Owner-occupancy conversion shares of arm's-length sales (Part I Table A10). |
 | `PartII_Appendix_A_registration_by_operator_2026-10-19.csv` | Landlord registration by operator on three measures (Part II Appendix Table A1). |
 | `PartII_Appendix_A_registration_by_operator_REGISTRANT_2026-10-19.csv` | Registration by operator, registrant-name measure. |
-| `PartII_evictions_operator_plaintiff_detainers_2026-10-19.csv` | 2,049 detainer warrants with a named operator as plaintiff: docket, date, plaintiff, parent (Part II). |
 | `PartII_Registration_delta_new_2026_cases_2026-10-19.csv` | Landlord registrations issued January to October 19, 2026 (413), with institutional flags. |
 | `PartIII_BTR_Share_RECONCILED_2026-07-15.csv` | Build-to-rent share of new single-family permits by year, strict and inclusive (Part III Table III.1). |
 | `PartIII_BTR_parcels_by_tract_2026-10-19.csv` | Build-to-rent parcels of the named operators by census tract (Part III Table III.6). |
