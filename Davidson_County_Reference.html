@@ -88,7 +88,7 @@ ul.src{margin:6px 0 0;padding-left:18px;font-size:12.5px}ul.src li{margin:4px 0}
 <tr><td class="code">P</td><td>OSAP (state-assessed)</td><td class="num">0%</td><td class="num">1</td><td class="num">0.0%</td></tr>
     <tr style="font-weight:800"><td class="code">&mdash;</td><td>TOTAL</td><td class="num"></td><td class="num">320,216</td><td class="num">100%</td></tr>
   </table>
-  <div class="note">Ratios per Tenn. Code Ann. &sect; 67-5-801. Class list: ParcelHistory <a href="https://maps.nashville.gov/arcgis2/rest/services/Parcels/ParcelHistory/MapServer/6/query?where=1%3D1&amp;outFields=CLASS%2CNAME&amp;returnDistinctValues=true&amp;returnGeometry=false&amp;f=html" target="_blank" rel="noopener">MapServer/6</a>; counts from the assessment-history feed (last accessed July 6, 2026).</div>
+  <div class="note">Ratios per Tenn. Code Ann. &sect; 67-5-801. Class list: ParcelHistory <a href="#metro-history-note" title="Metro has retired this service; see the note on this page">MapServer/6&dagger;</a>; counts from the assessment-history feed (last accessed July 6, 2026).</div>
 </section>
 
 <section id="landuse">
@@ -459,4 +459,6 @@ document.querySelectorAll('.filter').forEach(function(inp){
   });
 });
 </script>
+
+<div id="metro-history-note" style="max-width:900px;margin:18px auto;padding:10px 14px;border-top:1px solid #9aa5b1;font:13px/1.5 Georgia,serif;color:#333;background:#fff">&dagger; Metro Nashville has retired the ParcelHistory service this link used, so the link no longer opens. The figures here were taken from that service while it was live. To see one parcel&rsquo;s history today, use Metro&rsquo;s parcel service with the parcel ID, for example <a href="https://maps.nashville.gov/parcelservice/ownerhistory/130092" target="_blank" rel="noopener">owners</a>, <a href="https://maps.nashville.gov/parcelservice/propertyhistory/130092" target="_blank" rel="noopener">property</a>, <a href="https://maps.nashville.gov/parcelservice/zoninghistory/130092" target="_blank" rel="noopener">zoning</a>, <a href="https://maps.nashville.gov/parcelservice/assessmenthistory/130092" target="_blank" rel="noopener">assessments</a> and <a href="https://maps.nashville.gov/parcelservice/permithistory/09302005600" target="_blank" rel="noopener">permits</a> for the Metro Courthouse.</div>
 </body></html>

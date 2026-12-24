@@ -66,3 +66,5 @@ https://maps.nashville.gov/arcgis2/rest/services/Parcels/ParcelHistory/MapServer
 ```
 
 Sub-type codes: `CAA01R301` = Single Family Residence, `CAA03R301` = Multifamily/Townhome, `CAA02R302` = Duplex. To widen the window, drop the `STATUS_CODE = 'Done'` clause from the `where` parameter to include permits still in progress.
+
+> **Note, 12/23/2026.** Metro Nashville has retired the ParcelHistory service cited here, so its links no longer open. The figures were taken from it while it was live. For one parcel, use Metro's parcel service, for example https://maps.nashville.gov/parcelservice/ownerhistory/130092.

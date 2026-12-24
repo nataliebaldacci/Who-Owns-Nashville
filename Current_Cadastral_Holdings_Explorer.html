@@ -130,7 +130,7 @@
     <h3>Data sources (all primary, all replayable)</h3>
     <ul>
       <li><b>Metro Nashville Cadastral</b>, Ownership Parcels (owner, address, land use, value): <a href="https://maps.nashville.gov/arcgis/rest/services/Cadastral/Cadastral_Layers/MapServer/4" target="_blank">maps.nashville.gov/&#8230;/Cadastral_Layers/MapServer/4</a></li>
-      <li><b>Metro Nashville ParcelHistory</b>, deed and ownership history: <a href="https://maps.nashville.gov/arcgis2/rest/services/Parcels/ParcelHistory/MapServer/2" target="_blank">&#8230;/Parcels/ParcelHistory/MapServer/2</a></li>
+      <li><b>Metro Nashville ParcelHistory</b>, deed and ownership history: <a href="#metro-history-note" title="Metro has retired this service; see the note on this page">&#8230;/Parcels/ParcelHistory/MapServer/2&dagger;</a></li>
       <li><b>Tennessee Secretary of State</b> business registry (registered agent, principal office): <a href="https://tncab.tnsos.gov/portal/business-entity-search" target="_blank">tncab.tnsos.gov</a></li>
       <li><b>Metro Nashville ePermits</b>, landlord registration (case type 176): <a href="https://epermits.nashville.gov/api/permit/1.0/Case?$filter=caseTypeID%20eq%20176" target="_blank">epermits.nashville.gov/api/permit/1.0/Case</a></li>
       <li><b>SEC EDGAR</b>, ABS-15G and 10-K filings for parent-brand resolution: <a href="https://www.sec.gov/cgi-bin/browse-edgar" target="_blank">sec.gov/cgi-bin/browse-edgar</a></li>
@@ -265,5 +265,7 @@ function renderTable(body,feats){
   });
 }
 </script>
+
+<div id="metro-history-note" style="max-width:900px;margin:18px auto;padding:10px 14px;border-top:1px solid #9aa5b1;font:13px/1.5 Georgia,serif;color:#333;background:#fff">&dagger; Metro Nashville has retired the ParcelHistory service this link used, so the link no longer opens. The figures here were taken from that service while it was live. To see one parcel&rsquo;s history today, use Metro&rsquo;s parcel service with the parcel ID, for example <a href="https://maps.nashville.gov/parcelservice/ownerhistory/130092" target="_blank" rel="noopener">owners</a>, <a href="https://maps.nashville.gov/parcelservice/propertyhistory/130092" target="_blank" rel="noopener">property</a>, <a href="https://maps.nashville.gov/parcelservice/zoninghistory/130092" target="_blank" rel="noopener">zoning</a>, <a href="https://maps.nashville.gov/parcelservice/assessmenthistory/130092" target="_blank" rel="noopener">assessments</a> and <a href="https://maps.nashville.gov/parcelservice/permithistory/09302005600" target="_blank" rel="noopener">permits</a> for the Metro Courthouse.</div>
 </body>
 </html>

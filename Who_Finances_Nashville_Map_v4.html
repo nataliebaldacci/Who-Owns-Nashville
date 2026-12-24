@@ -232,7 +232,7 @@ fetch('Davidson_County_Boundary.geojson').then(r=>r.json()).then(function(b){
 }).catch(function(){});
 
 // ---------- ParcelHistory: lazy per-parcel history, fetched on open ----------
-// Metro ArcGIS sends no CORS headers, so fetch() dies in the browser; JSONP works.
+// Metro retired the ParcelHistory service in 2026; the drop-downs now open Metro's live parcel service instead.
 var PH='https://maps.nashville.gov/arcgis2/rest/services/Parcels/ParcelHistory/MapServer/';
 var _phSeq=0;
 function phJsonp(url){
@@ -270,6 +270,8 @@ function wireHistory(el,p){
    if(!d.open||d.dataset.loaded||!d.dataset.kind)return;
    d.dataset.loaded='1';
    var body=d.querySelector('.hxbody');body.innerHTML='<div style="color:#8a94a0;font-size:11px">Loading&hellip;</div>';
+   var LIVE={owner:'ownerhistory/',prop:'propertyhistory/',zone:'zoninghistory/',asmt:'assessmenthistory/',permit:'permithistory/'}[d.dataset.kind];
+   if(LIVE){body.innerHTML='<a target="_blank" rel="noopener" href="https://maps.nashville.gov/parcelservice/'+LIVE+encodeURIComponent(d.dataset.kind==='permit'?p.apn:p.pid)+'">Open Metro\u2019s current record for this parcel &rarr;</a>';return;}
    var kind=d.dataset.kind,pid=p.pid,apn=p.apn;
    var job;
    if(kind==='owner') job=phQueryNum(2,'parcelid',pid).then(function(rs){

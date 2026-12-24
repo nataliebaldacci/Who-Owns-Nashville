@@ -13,3 +13,5 @@ Every map on this site draws from primary Metro Nashville government data. Citat
 ---
 
 *Notes.* The ePermits endpoints require a browser `User-Agent` header. The cadastral filter above is the canonical non-owner-occupied single-family universe used across these maps. A reader can paste any of these URLs to reproduce the underlying records.
+
+> **Note, 12/23/2026.** Metro Nashville has retired the ParcelHistory service cited here, so its links no longer open. The figures were taken from it while it was live. For one parcel, use Metro's parcel service, for example https://maps.nashville.gov/parcelservice/ownerhistory/130092.

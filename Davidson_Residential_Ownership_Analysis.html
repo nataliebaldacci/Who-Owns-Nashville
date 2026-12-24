@@ -72,7 +72,7 @@
     <p>All charts come from one per-parcel master (<code>Parcel_Ownership_Assessment_ACS_FULL_FLATTENED_DEDUP</code>) joining three primary Davidson County / Metro Nashville government datasets, one row per parcel, keyed on the internal ParcelID.</p>
     <h3>Datasets combined</h3>
     <ol>
-      <li><b>Ownership history (chain of title)</b> — the recorded deed record, flattened to up to 20 owners per parcel, each with acquisition date, sale price, <b>instrument type</b>, and the owner's mailing zip &amp; state. Source: <a href="https://maps.nashville.gov/arcgis2/rest/services/Parcels/ParcelHistory/MapServer/2" target="_blank" rel="noopener">Metro ParcelHistory, MapServer Layer 2</a>.</li>
+      <li><b>Ownership history (chain of title)</b> — the recorded deed record, flattened to up to 20 owners per parcel, each with acquisition date, sale price, <b>instrument type</b>, and the owner's mailing zip &amp; state. Source: <a href="#metro-history-note" title="Metro has retired this service; see the note on this page">Metro ParcelHistory, MapServer Layer 2&dagger;</a>.</li>
       <li><b>Assessment history</b> — assessment class (R = Residential) and improvement (structure) value for every reappraisal year. Source: <a href="https://www.padctn.org/" target="_blank" rel="noopener">Property Assessor of Davidson County (PADCTN)</a> via the <a href="https://maps.nashville.gov/arcgis/rest/services/Cadastral/Cadastral_Layers/MapServer/4" target="_blank" rel="noopener">Cadastral MapServer, Layer 4</a>.</li>
       <li><b>Property location</b> — the current property zip, from the <a href="https://maps.nashville.gov/arcgis/rest/services/Cadastral/Cadastral_Layers/MapServer/4" target="_blank" rel="noopener">current cadastral</a>.</li>
     </ol>
@@ -138,4 +138,6 @@ function c4(){var sv=document.getElementById('c4');sv.innerHTML='';var d=RE,n=d.
 document.getElementById('bOOS').onclick=function(){M4='oos';this.classList.add('on');document.getElementById('bABS').classList.remove('on');c4();};
 document.getElementById('bABS').onclick=function(){M4='abs';this.classList.add('on');document.getElementById('bOOS').classList.remove('on');c4();};
 c4();
-</script></body></html>
+</script>
+<div id="metro-history-note" style="max-width:900px;margin:18px auto;padding:10px 14px;border-top:1px solid #9aa5b1;font:13px/1.5 Georgia,serif;color:#333;background:#fff">&dagger; Metro Nashville has retired the ParcelHistory service this link used, so the link no longer opens. The figures here were taken from that service while it was live. To see one parcel&rsquo;s history today, use Metro&rsquo;s parcel service with the parcel ID, for example <a href="https://maps.nashville.gov/parcelservice/ownerhistory/130092" target="_blank" rel="noopener">owners</a>, <a href="https://maps.nashville.gov/parcelservice/propertyhistory/130092" target="_blank" rel="noopener">property</a>, <a href="https://maps.nashville.gov/parcelservice/zoninghistory/130092" target="_blank" rel="noopener">zoning</a>, <a href="https://maps.nashville.gov/parcelservice/assessmenthistory/130092" target="_blank" rel="noopener">assessments</a> and <a href="https://maps.nashville.gov/parcelservice/permithistory/09302005600" target="_blank" rel="noopener">permits</a> for the Metro Courthouse.</div>
+</body></html>

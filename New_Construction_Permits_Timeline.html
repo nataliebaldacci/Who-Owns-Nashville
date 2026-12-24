@@ -39,7 +39,7 @@
 
 <div class="wrap"><canvas id="permitChart" role="img" aria-label="Stacked bar chart of new residential construction permits per year in Davidson County, 2006 to 2026, by housing type."></canvas></div>
 
-<p class="src">Source: Metropolitan Nashville and Davidson County, Permit History (ArcGIS ParcelHistory MapServer Layer 4), https://maps.nashville.gov/arcgis2/rest/services/Parcels/ParcelHistory/MapServer/4 — new-construction residential permits grouped by year accepted and sub-type (accessed June 15, 2026).</p>
+<p class="src">Source: Metropolitan Nashville and Davidson County, Permit History (ArcGIS ParcelHistory MapServer Layer 4), https://maps.nashville.gov/arcgis2/rest/services/Parcels/ParcelHistory/MapServer/4&dagger; — new-construction residential permits grouped by year accepted and sub-type (accessed June 15, 2026).</p>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <script>
@@ -62,5 +62,7 @@ new Chart(document.getElementById('permitChart'),{
     }}
 });
 </script>
+
+<div id="metro-history-note" style="max-width:900px;margin:18px auto;padding:10px 14px;border-top:1px solid #9aa5b1;font:13px/1.5 Georgia,serif;color:#333;background:#fff">&dagger; Metro Nashville has retired the ParcelHistory service this link used, so the link no longer opens. The figures here were taken from that service while it was live. To see one parcel&rsquo;s history today, use Metro&rsquo;s parcel service with the parcel ID, for example <a href="https://maps.nashville.gov/parcelservice/ownerhistory/130092" target="_blank" rel="noopener">owners</a>, <a href="https://maps.nashville.gov/parcelservice/propertyhistory/130092" target="_blank" rel="noopener">property</a>, <a href="https://maps.nashville.gov/parcelservice/zoninghistory/130092" target="_blank" rel="noopener">zoning</a>, <a href="https://maps.nashville.gov/parcelservice/assessmenthistory/130092" target="_blank" rel="noopener">assessments</a> and <a href="https://maps.nashville.gov/parcelservice/permithistory/09302005600" target="_blank" rel="noopener">permits</a> for the Metro Courthouse.</div>
 </body>
 </html>

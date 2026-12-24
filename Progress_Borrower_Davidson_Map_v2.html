@@ -119,11 +119,11 @@ function urlToolkit(p) {
     ["Comper sales",       `https://maps.nashville.gov/Comper/?parcelid=${par}`],
     ["ePermit search",     `https://epermits.nashville.gov/PermitInquiry/CaseSearch.aspx?parcel=${par}`],
     ["Permit Docs",        `https://epermits.nashville.gov/api/permit/1.0/CaseAddress?$filter=parcelID%20eq%20%27${par}%27&$top=200`],
-    ["Owner History API",  `https://maps.nashville.gov/arcgis2/rest/services/Parcels/ParcelHistory/MapServer/2/query?where=ParcelID%3D%27${par}%27&outFields=*&f=html`],
-    ["Property History API", `https://maps.nashville.gov/arcgis2/rest/services/Parcels/ParcelHistory/MapServer/3/query?where=ParcelID%3D%27${par}%27&outFields=*&f=html`],
-    ["Permit History API", `https://maps.nashville.gov/arcgis2/rest/services/Parcels/ParcelHistory/MapServer/4/query?where=ParcelID%3D%27${par}%27&outFields=*&f=html`],
-    ["Zoning History API", `https://maps.nashville.gov/arcgis2/rest/services/Parcels/ParcelHistory/MapServer/5/query?where=ParcelID%3D%27${par}%27&outFields=*&f=html`],
-    ["Assessment History API", `https://maps.nashville.gov/arcgis2/rest/services/Parcels/ParcelHistory/MapServer/6/query?where=ParcelID%3D%27${par}%27&outFields=*&f=html`],
+    ["Owner History API",  `https://maps.nashville.gov/parcelservice/ownerhistory/${par}`],
+    ["Property History API", `https://maps.nashville.gov/parcelservice/propertyhistory/${par}`],
+    ["Permit History API", `https://maps.nashville.gov/parcelservice/permithistory/${apn}`],
+    ["Zoning History API", `https://maps.nashville.gov/parcelservice/zoninghistory/${par}`],
+    ["Assessment History API", `https://maps.nashville.gov/parcelservice/assessmenthistory/${par}`],
     ["Land Records portal", `https://davidsonportal.com/landrecords/search.php`],
   ];
 }

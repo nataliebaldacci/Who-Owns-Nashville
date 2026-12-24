@@ -56,15 +56,15 @@
 <body>
 <div id="map"></div>
 <div class="titlecard">
-  <h1>Who Builds Nashville? — New-Construction Permits, 2006–2026</h1>
-  <p>Residential new-construction building permits, streamed live from Metro's ParcelHistory database. Press play to watch construction unfold.</p>
+  <h1>Who Builds Nashville? — New-Construction Permits, 2006–2025</h1>
+  <p>Residential new-construction building permits, from Metro's permit records, saved through 8/29/2025, before Metro retired the public database. Press play to watch construction unfold.</p>
 </div>
 
 <div id="panel">
   <div class="row">
     <button id="playbtn">▶ Play</button>
-    <span id="yearlbl">2026</span>
-    <input id="yslider" type="range" min="2006" max="2026" value="2026" step="1"/>
+    <span id="yearlbl">2025</span>
+    <input id="yslider" type="range" min="2006" max="2025" value="2025" step="1"/>
     <button id="togglechart" title="show/hide chart">▾</button>
   </div>
   <div id="chartwrap">
@@ -111,7 +111,7 @@ function groupOf(st){ if(!st) return null;
      || st.indexOf('Accessory Apartment')===0) return 'OM';
   return null; }
 
-const Y0=2006, Y1=2026;
+const Y0=2006, Y1=2025;
 const yearLayers={}; for(let y=Y0;y<=Y1;y++) yearLayers[y]=L.layerGroup();
 const counts={}; for(let y=Y0;y<=Y1;y++) counts[y]={SF:0,TH:0,DUP:0,OM:0};
 let loaded=0, total=0, allBounds=[];
@@ -135,29 +135,7 @@ function popupHtml(a){
     </div>`;
 }
 
-// ---------- live fetch ----------
-const BASE="https://maps.nashville.gov/arcgis2/rest/services/Parcels/ParcelHistory/MapServer/4/query";
-const WHERE="CASE_TYPE_DESC='Building Residential - New' AND ("
-  +"SUB_TYPE_DESC='Single Family Residence' OR SUB_TYPE_DESC LIKE 'Multifamily%' OR SUB_TYPE_DESC LIKE 'Duplex%'"
-  +" OR SUB_TYPE_DESC='Detached Accessory Dwelling Unit' OR SUB_TYPE_DESC='Accessory Apartment')"
-  +" AND DATE_ACCEPTED >= timestamp '2006-01-01 00:00:00' AND DATE_ACCEPTED < timestamp '2027-01-01 00:00:00'";
-const OUTF="CA_OBJECT_ID,SUB_TYPE_DESC,DATE_ACCEPTED,CONSTVAL,BLDG_SQ_FT,CX,CY,APN,ADDRESS,CASE_NUMBER,epermits";
-
-function qurl(params){ return BASE+'?'+Object.entries(params).map(([k,v])=>k+'='+encodeURIComponent(v)).join('&'); }
-
-async function getCount(){
-  const r=await fetch(qurl({where:WHERE,returnCountOnly:'true',f:'json'}));
-  return (await r.json()).count;
-}
-async function fetchPage(offset){
-  const url=qurl({where:WHERE,outFields:OUTF,returnGeometry:'false',orderByFields:'CA_OBJECT_ID',
-    resultOffset:offset,resultRecordCount:100,f:'json'});
-  for(let attempt=0;attempt<3;attempt++){
-    try{ const r=await fetch(url); const j=await r.json(); if(j.features) return j.features; }catch(e){}
-    await new Promise(res=>setTimeout(res,500*(attempt+1)));
-  }
-  return [];
-}
+// ---------- saved copy (Metro retired the live service in 2026) ----------
 function addFeature(a){
   const g=groupOf(a.SUB_TYPE_DESC); if(!g) return;
   if(a.CX==null||a.CY==null) return;
@@ -171,35 +149,16 @@ function addFeature(a){
   allBounds.push(ll);
 }
 
-async function pool(tasks,size){
-  let i=0; const workers=[];
-  for(let w=0;w<size;w++){
-    workers.push((async()=>{ while(i<tasks.length){ const idx=i++; await tasks[idx](); } })());
-  }
-  await Promise.all(workers);
-}
-
 (async function run(){
   const stxt=document.getElementById('stxt'), pbar=document.getElementById('pbar');
   try{
-    total=await getCount();
-    document.querySelector('#status b').textContent='Streaming '+total.toLocaleString()+' permits…';
-    const offsets=[]; for(let o=0;o<total;o+=100) offsets.push(o);
-    let done=0;
-    const tasks=offsets.map(o=>async()=>{
-      const feats=await fetchPage(o);
-      feats.forEach(f=>{ addFeature(f.attributes); loaded++; });
-      done++;
-      pbar.style.width=(100*done/offsets.length)+'%';
-      stxt.textContent=loaded.toLocaleString()+' mapped';
-      if(done%6===0) drawChart();
-    });
-    await pool(tasks,6);
+    const d=await (await fetch('new_construction_permits_saved.json')).json();
+    d.rows.forEach(r=>{ addFeature({SUB_TYPE_DESC:d.types[r[0]],DATE_ACCEPTED:r[1]+'T12:00:00',CONSTVAL:r[2],BLDG_SQ_FT:r[3],CX:r[4],CY:r[5],APN:r[6],ADDRESS:r[7],CASE_NUMBER:r[8]}); loaded++; });
     drawChart();
     showUpTo(+slider.value);
     if(allBounds.length) map.fitBounds(allBounds,{padding:[20,20]});
-    document.querySelector('#status b').textContent='✓ '+loaded.toLocaleString()+' permits loaded';
-    stxt.textContent='live from ParcelHistory layer 4';
+    document.querySelector('#status b').textContent='\u2713 '+loaded.toLocaleString()+' permits loaded';
+    stxt.textContent='Metro permit records, saved copy';
     pbar.style.width='100%';
   }catch(e){
     document.querySelector('#status b').textContent='Load error';
